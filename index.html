@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Kraftplan</title>
+
+<!-- PWA / iPhone Home-Screen -->
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Kraftplan" />
+<meta name="theme-color" content="#1B1E1A" />
+
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+<style>
+:root{
+  --ink:#1B1E1A; --paper:#E9EAE3; --surface:#FBFBF7; --line:#D4D6CC;
+  --muted:#6B6F66; --effort:#E2521C; --care:#1F6E68; --care-bg:#E2EEEC;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;background:var(--paper);}
+body{
+  font-family:'IBM Plex Sans',system-ui,-apple-system,sans-serif;
+  color:var(--ink); -webkit-font-smoothing:antialiased;
+  padding:env(safe-area-inset-top) 0 calc(48px + env(safe-area-inset-bottom));
+}
+#app{max-width:560px;margin:0 auto;}
+
+.hd{padding:24px 20px 18px;border-bottom:2px solid var(--ink);}
+.hd-top{display:flex;justify-content:space-between;align-items:center;}
+.logo{display:flex;align-items:center;gap:8px;font-family:'Archivo';font-weight:900;
+  letter-spacing:.14em;font-size:13px;}
+.logo svg{width:20px;height:20px;}
+.knee{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;
+  color:var(--care);background:var(--care-bg);padding:4px 9px;border-radius:999px;}
+.knee svg{width:13px;height:13px;}
+h1.title{font-family:'Archivo';font-weight:900;font-size:34px;line-height:1;
+  margin:14px 0 12px;letter-spacing:-.01em;}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);}
+
+.tabs{display:flex;gap:6px;padding:14px 14px 0;flex-wrap:wrap;}
+.tab{flex:1;min-width:64px;border:1.5px solid var(--line);background:var(--surface);
+  border-radius:10px 10px 0 0;padding:10px 8px;cursor:pointer;text-align:left;
+  display:flex;flex-direction:column;gap:3px;border-bottom:none;transition:all .12s;
+  font-family:inherit;}
+.tab:hover{border-color:var(--ink);}
+.tab.active{background:var(--ink);border-color:var(--ink);}
+.tab .id{font-family:'Archivo';font-weight:900;font-size:18px;display:flex;align-items:center;}
+.tab .id svg{width:16px;height:16px;}
+.tab.active .id,.tab.active .fc{color:var(--surface);}
+.tab .fc{font-size:10.5px;font-weight:500;color:var(--muted);line-height:1.2;}
+.tab.info{flex:1.4;}
+
+.main{background:var(--surface);border:1.5px solid var(--ink);border-radius:0 0 14px 14px;
+  margin:0 14px;padding:18px 16px 20px;}
+
+.prow{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.plabel{font-family:'Archivo';font-weight:700;font-size:14px;}
+.reset{display:inline-flex;align-items:center;gap:5px;background:none;border:none;
+  color:var(--muted);font-size:11px;cursor:pointer;font-family:inherit;}
+.reset:hover{color:var(--effort);} .reset svg{width:13px;height:13px;}
+.bar{position:relative;height:8px;background:var(--paper);border-radius:999px;
+  overflow:hidden;margin-bottom:22px;}
+.bar-fill{position:absolute;inset:0 auto 0 0;background:var(--effort);
+  border-radius:999px;transition:width .3s ease;}
+.bar-pct{position:absolute;right:0;top:-20px;font-family:'IBM Plex Mono';font-size:11px;color:var(--muted);}
+
+.ex{padding:14px 0;border-bottom:1px solid var(--line);}
+.ex:first-child{padding-top:4px;}
+.ex-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+.ex-name{font-weight:600;font-size:14.5px;line-height:1.3;}
+.safe{display:inline-flex;align-items:center;gap:3px;font-size:9.5px;font-weight:600;
+  color:var(--care);background:var(--care-bg);padding:2px 6px;border-radius:5px;
+  margin-left:7px;vertical-align:middle;white-space:nowrap;}
+.safe svg{width:11px;height:11px;}
+.scheme{text-align:right;flex-shrink:0;}
+.scheme .sr{display:block;font-family:'IBM Plex Mono';font-weight:600;font-size:14px;}
+.scheme .rest{display:block;font-size:10px;color:var(--muted);margin-top:1px;}
+
+.set-row{display:flex;justify-content:space-between;align-items:center;margin:11px 0 8px;gap:12px;}
+.sets{display:flex;gap:7px;}
+.dot{width:34px;height:34px;border-radius:8px;border:1.5px solid var(--line);
+  background:var(--surface);color:var(--muted);font-family:'IBM Plex Mono';font-weight:600;
+  font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .12s;padding:0;}
+.dot:hover{border-color:var(--effort);}
+.dot.done{background:var(--effort);border-color:var(--effort);color:#fff;}
+.dot svg{width:14px;height:14px;}
+.wt{display:flex;align-items:center;gap:5px;}
+.wt input{width:66px;padding:7px 8px;border:1.5px solid var(--line);border-radius:8px;
+  font-family:'IBM Plex Mono';font-size:13px;text-align:right;background:var(--surface);color:var(--ink);}
+.wt input:focus{outline:none;border-color:var(--effort);}
+.wt span{font-size:11px;color:var(--muted);}
+.cue{font-size:12.5px;color:var(--muted);line-height:1.45;margin:0;}
+
+.card{display:flex;gap:13px;background:var(--paper);border-radius:12px;padding:15px 16px;margin-top:14px;}
+.card.warn{background:var(--care-bg);} .card.cardio{margin-top:22px;}
+.card-ic{flex-shrink:0;width:34px;height:34px;border-radius:9px;background:var(--ink);
+  color:var(--surface);display:flex;align-items:center;justify-content:center;}
+.card.warn .card-ic{background:var(--care);}
+.card-ic svg{width:18px;height:18px;}
+.card h3{font-family:'Archivo';font-weight:700;font-size:15px;margin:2px 0 6px;}
+.card p{font-size:13px;line-height:1.5;margin:0 0 8px;color:#33362F;}
+.card p:last-child{margin-bottom:0;}
+.card ul{margin:6px 0 0;padding-left:18px;}
+.card li{font-size:13px;line-height:1.55;margin-bottom:6px;color:#33362F;}
+.card strong{color:var(--ink);font-weight:600;}
+.note{font-size:11.5px;color:var(--muted);line-height:1.5;margin:18px 4px 0;font-style:italic;}
+@media(max-width:420px){h1.title{font-size:28px;}.tab .fc{font-size:9.5px;}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* ---------- Icons (inline SVG) ---------- */
+const I = {
+  dumbbell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5 17.5 17.5M21 21l-1-1M3 3l1 1M18 22l4-4M2 6l4-4M7 17 4 20M20 7l-3 3"/></svg>',
+  shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4M12 16h.01"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+  reset:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>',
+  foot:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16c0-3 1-5 1-8a3 3 0 0 1 6 0c0 3 1 5 1 8a4 4 0 0 1-8 0z"/><path d="M14 12c0-2 1-3 1-5a2.5 2.5 0 0 1 5 0c0 2 1 3 1 5a3.5 3.5 0 0 1-7 0z"/></svg>',
+  salad:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10M4 11h16a8 8 0 0 1-16 0z"/><path d="M11 4a4 4 0 0 1 4 4M7.5 7.5 9 9M16 6l-2 2"/></svg>',
+  chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>',
+  info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>',
+  target:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>'
+};
+
+/* ---------- Daten ---------- */
+const PROFILE={ziel:"Muskelaufbau + Bauch reduzieren",level:"Anfänger",freq:"3×/Woche",alter:37,gewicht:74};
+const DAYS=[
+ {id:"A",name:"Tag A",focus:"Brust & Rücken",ex:[
+   {n:"Beinpresse (begrenzt, ~90°)",sets:3,reps:"10–12",rest:"120 s",safe:true,cue:"Knie nicht tiefer als 90°. Kontrolliert, kein Durchstrecken im Lockout."},
+   {n:"Brustpresse / KH-Bankdrücken",sets:3,reps:"8–12",rest:"90 s",cue:"Schulterblätter zusammen, Brust raus. Langsam ablassen."},
+   {n:"Latzug breit",sets:3,reps:"10–12",rest:"90 s",cue:"Zur oberen Brust ziehen, Ellbogen nach unten denken."},
+   {n:"Beinbeuger (Hamstring Curl)",sets:3,reps:"12–15",rest:"75 s",safe:true,cue:"Hüftdominant, entlastet das Knie."},
+   {n:"Bizeps-Curls (KH)",sets:3,reps:"10–12",rest:"60 s",cue:"Ellbogen am Körper, kein Schwung."},
+   {n:"Plank",sets:3,reps:"30–45 s",rest:"45 s",cue:"Gerade Linie Kopf–Ferse. Baut Rumpf auf, verbrennt kein Bauchfett."}
+ ]},
+ {id:"B",name:"Tag B",focus:"Schultern & Arme",ex:[
+   {n:"Rumänisches Kreuzheben (RDL)",sets:3,reps:"8–10",rest:"120 s",safe:true,cue:"Hüftscharnier, Knie nur leicht gebeugt. Rücken gerade."},
+   {n:"Schulterdrücken Maschine / KH",sets:3,reps:"8–12",rest:"90 s",cue:"Nicht ins Hohlkreuz drücken, Rumpf fest."},
+   {n:"Sitzendes Rudern (Kabel)",sets:3,reps:"10–12",rest:"90 s",cue:"Schulterblätter zusammen, nicht mit dem Rücken reißen."},
+   {n:"Schrägbankdrücken KH",sets:3,reps:"8–12",rest:"90 s",cue:"Trifft obere Brust – gut gegen flache Brust."},
+   {n:"Trizeps-Drücken (Kabel)",sets:3,reps:"10–12",rest:"60 s",cue:"Ellbogen fixiert, voll durchstrecken."},
+   {n:"Liegendes Beinheben",sets:3,reps:"12–15",rest:"45 s",cue:"Unteren Rücken am Boden halten."}
+ ]},
+ {id:"C",name:"Tag C",focus:"Beine sicher & Volumen",ex:[
+   {n:"Hip Thrust (Langhantel)",sets:3,reps:"10–12",rest:"120 s",safe:true,cue:"Reine Hüftstreckung, kaum Kniebelastung. Oben Po anspannen."},
+   {n:"Brustpresse / Bankdrücken",sets:3,reps:"8–12",rest:"90 s",cue:"Andere Variante als Tag A wählen, wenn möglich."},
+   {n:"Klimmzug unterstützt / Latzug eng",sets:3,reps:"8–12",rest:"90 s",cue:"Voller Bewegungsumfang, oben kurz halten."},
+   {n:"Goblet-Squat zur Box (nicht tief)",sets:3,reps:"10–12",rest:"90 s",safe:true,cue:"Nur bis zur Box (knapp über 90°). Bei Stechen sofort stoppen."},
+   {n:"Seitheben (KH)",sets:3,reps:"12–15",rest:"60 s",cue:"Leicht starten – sauber statt schwer."},
+   {n:"Hammer-Curls",sets:3,reps:"10–12",rest:"60 s",cue:"Bizeps + Unterarm – gut für dünnere Arme."},
+   {n:"Cable Crunch",sets:3,reps:"12–15",rest:"45 s",cue:"Bauch einrollen, nicht aus der Hüfte ziehen."}
+ ]}
+];
+
+/* ---------- Speicher (Gerät) ---------- */
+const KEY="kraftplan_v1";
+let state={tab:"A",done:{A:{},B:{},C:{}},weights:{}};
+try{const raw=localStorage.getItem(KEY);if(raw){const s=JSON.parse(raw);
+  state.done=s.done||state.done; state.weights=s.weights||{};}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({done:state.done,weights:state.weights}));}catch(e){}}
+
+/* ---------- Render ---------- */
+const app=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function render(){
+  const isInfo=state.tab==="INFO";
+  const day=DAYS.find(d=>d.id===state.tab);
+  let html=`
+  <header class="hd">
+    <div class="hd-top">
+      <div class="logo">${I.dumbbell}<span>KRAFTPLAN</span></div>
+      <span class="knee">${I.shield} Knieschonend</span>
+    </div>
+    <h1 class="title">Dein 3-Tage-Plan</h1>
+    <div class="meta">
+      <span>${I.target} ${PROFILE.ziel}</span><span>${PROFILE.level}</span>
+      <span>${PROFILE.freq}</span><span>${PROFILE.alter} J · ${PROFILE.gewicht} kg</span>
+    </div>
+  </header>
+  <nav class="tabs">
+    ${DAYS.map(d=>`<button class="tab ${state.tab===d.id?'active':''}" data-tab="${d.id}">
+      <span class="id">${d.id}</span><span class="fc">${esc(d.focus)}</span></button>`).join("")}
+    <button class="tab info ${isInfo?'active':''}" data-tab="INFO">
+      <span class="id">${I.info}</span><span class="fc">Ernährung & Regeln</span></button>
+  </nav>`;
+
+  if(!isInfo){
+    const total=day.ex.reduce((s,e)=>s+e.sets,0);
+    const comp=day.ex.reduce((s,e,i)=>s+(state.done[day.id][i]||0),0);
+    const pct=total?Math.round(comp/total*100):0;
+    html+=`<main class="main">
+      <div class="prow"><div class="plabel">${day.name} · ${esc(day.focus)}</div>
+        <button class="reset" data-reset="${day.id}">${I.reset} Zurücksetzen</button></div>
+      <div class="bar"><div class="bar-fill" style="width:${pct}%"></div><span class="bar-pct">${pct}%</span></div>`;
+    day.ex.forEach((e,i)=>{
+      const dc=state.done[day.id][i]||0; const wk=day.id+"-"+i;
+      html+=`<div class="ex">
+        <div class="ex-head">
+          <div class="ex-name">${esc(e.n)}${e.safe?`<span class="safe">${I.shield} knieschonend</span>`:""}</div>
+          <div class="scheme"><span class="sr">${e.sets}×${e.reps}</span><span class="rest">Pause ${e.rest}</span></div>
+        </div>
+        <div class="set-row">
+          <div class="sets">${Array.from({length:e.sets}).map((_,s)=>
+            `<button class="dot ${s<dc?'done':''}" data-day="${day.id}" data-ex="${i}" data-set="${s}">${s<dc?I.check:(s+1)}</button>`).join("")}</div>
+          <label class="wt"><input type="number" inputmode="decimal" placeholder="kg" data-wk="${wk}" value="${state.weights[wk]??""}"><span>kg</span></label>
+        </div>
+        <p class="cue">${esc(e.cue)}</p>
+      </div>`;
+    });
+    html+=`<div class="card cardio"><div class="card-ic">${I.foot}</div><div>
+      <h3>Zusätzlich für den Bauch: Cardio</h3>
+      <p>2×/Woche 20–30 Min kniefreundlich: zügiges Gehen mit Steigung, Rad/Ergometer oder dein schmerzfreier 15-Min-Intervalllauf. Unterstützt – der Hauptbauch-Hebel bleibt die Ernährung.</p>
+    </div></div></main>`;
+  } else {
+    html+=`<main class="main">
+      <div class="card warn"><div class="card-ic">${I.shield}</div><div>
+        <h3>Knie zuerst</h3><p>Schmerz heißt stoppen, nicht „durcharbeiten". Stechen, Blockade oder Anschwellen: Übung raus und ärztlich abklären. Diese App ersetzt keine Physiotherapie.</p></div></div>
+      <div class="card"><div class="card-ic">${I.salad}</div><div>
+        <h3>Der eigentliche Bauch-Hebel: Ernährung</h3>
+        <p>Bauchfett verschwindet nur über gesamten Fettabbau, nicht durch Bauchübungen. Drei Stellschrauben:</p>
+        <ul><li><strong>Protein:</strong> ~1,6–2 g/kg → bei dir <strong>120–150 g/Tag</strong>.</li>
+        <li><strong>Leichtes Defizit:</strong> 200–300 kcal unter Bedarf. Als Anfänger baust du trotzdem Muskeln auf (Recomposition).</li>
+        <li><strong>Schlaf & Alkohol:</strong> 7–8 h, Alkohol runter.</li></ul></div></div>
+      <div class="card"><div class="card-ic">${I.chev}</div><div>
+        <h3>Progression</h3>
+        <p><strong>Doppelte Progression:</strong> Schaffst du bei allen Sätzen das obere Wdh.-Ende sauber, nächstes Mal +2,5 kg und wieder am unteren Ende starten.</p>
+        <p><strong>Form vor Gewicht</strong> – besonders mit dem Knie.</p></div></div>
+      <div class="card"><div class="card-ic">${I.info}</div><div>
+        <h3>Erwartung</h3>
+        <p>Sichtbare Bauchveränderung realistisch in 4–6 Monaten, nicht Wochen. Muskelaufbau + Fettabbau gleichzeitig ist langsamer als nur eins – in deiner Lage aber machbar.</p></div></div>
+      <p class="note">Deine Häkchen und Gewichte werden auf diesem Gerät gespeichert. Safari-Daten löschen oder anderes Gerät = Daten weg. Für Sync über mehrere Geräte bräuchtest du eine Online-Datenbank.</p>
+    </main>`;
+  }
+  app.innerHTML=html;
+}
+
+/* ---------- Interaktion ---------- */
+app.addEventListener("click",ev=>{
+  const tabBtn=ev.target.closest("[data-tab]");
+  if(tabBtn){state.tab=tabBtn.dataset.tab;render();return;}
+  const rst=ev.target.closest("[data-reset]");
+  if(rst){state.done[rst.dataset.reset]={};save();render();return;}
+  const dot=ev.target.closest(".dot");
+  if(dot){
+    const d=dot.dataset.day,i=+dot.dataset.ex,s=+dot.dataset.set;
+    const cur=state.done[d][i]||0;
+    state.done[d][i]=(s+1<=cur)?s:s+1;
+    save();render();
+  }
+});
+app.addEventListener("input",ev=>{
+  const inp=ev.target.closest("[data-wk]");
+  if(inp){state.weights[inp.dataset.wk]=inp.value;save();}
+});
+
+render();
+
+/* ---------- Offline (optional Service Worker) ---------- */
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>
