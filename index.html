@@ -50,7 +50,7 @@ h1.title{font-family:'Archivo';font-weight:900;font-size:34px;line-height:1;
   display:flex;flex-direction:column;gap:3px;border-bottom:none;transition:all .12s;}
 .tab:hover{border-color:var(--ink);}
 .tab.active{background:var(--ink);border-color:var(--ink);}
-.tab .id{font-family:'Archivo';font-weight:900;font-size:16px;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;color:var(--ink);}
+.tab .id{font-family:'Archivo';font-weight:900;font-size:18px;display:flex;align-items:center;gap:6px;color:var(--ink);}
 .tab .id small{font-family:'IBM Plex Mono';font-size:10px;font-weight:500;color:var(--effort);}
 .tab.active .id,.tab.active .fc{color:var(--surface);}
 .tab .fc{font-size:10.5px;font-weight:500;color:var(--muted);line-height:1.2;}
@@ -88,7 +88,7 @@ h1.title{font-family:'Archivo';font-weight:900;font-size:34px;line-height:1;
 .hint svg{width:12px;height:12px;}
 
 .setgrid{display:grid;grid-template-columns:38px 1fr 1fr;gap:6px 8px;margin:10px 0 8px;align-items:center;}
-.setgrid.bw{grid-template-columns:38px 1fr;}
+.setgrid.one{grid-template-columns:38px 1fr;}
 .setgrid .hdr{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;}
 .dot{width:38px;height:38px;border-radius:9px;border:1.5px solid var(--line);
   background:var(--surface);color:var(--muted);font-family:'IBM Plex Mono';font-weight:600;
@@ -128,6 +128,23 @@ h1.title{font-family:'Archivo';font-weight:900;font-size:34px;line-height:1;
 .card strong{color:var(--ink);font-weight:600;}
 .note{font-size:11.5px;color:var(--muted);line-height:1.5;margin:18px 4px 0;font-style:italic;}
 
+
+.blk-h{display:flex;justify-content:space-between;align-items:center;margin:22px 0 8px;padding-top:14px;border-top:2px solid var(--ink);
+  font-family:'Archivo';font-weight:700;font-size:15px;}
+.routine{display:flex;flex-direction:column;}
+.rt{display:flex;gap:11px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);}
+.rt:last-child{border-bottom:none;}
+.rt-dot{width:30px;height:30px;flex:none;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:#fff;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;margin-top:1px;}
+.rt-dot svg{width:14px;height:14px;}
+.rt.ok .rt-dot{background:var(--care);border-color:var(--care);}
+.rt-t{flex:1;min-width:0;}
+.rt-t b{display:block;font-size:14px;font-weight:600;}
+.rt-t span{display:block;font-size:12px;color:var(--muted);line-height:1.4;margin-top:2px;}
+.rt.ok .rt-t b{color:var(--muted);text-decoration:line-through;}
+.rt-go{flex:none;display:inline-flex;align-items:center;gap:4px;border:1.5px solid var(--ink);background:var(--surface);border-radius:999px;
+  padding:6px 10px;font-family:'IBM Plex Mono';font-size:12px;font-weight:600;cursor:pointer;margin-top:1px;}
+.rt-go svg{width:13px;height:13px;}
 /* Stats */
 .h2{font-family:'Archivo';font-weight:900;font-size:20px;margin:0 0 12px;}
 .h3{font-family:'Archivo';font-weight:700;font-size:14px;margin:22px 0 10px;}
@@ -232,63 +249,60 @@ const I = {
 };
 
 /* ---------- Plan ---------- */
-const PROFILE={ziel:"Muskelaufbau + Bauch reduzieren",level:"Anfänger",freq:"4×/Woche",ort:"Home · Körpergewicht",alter:37,gewicht:74};
-// Home-Training, nur Körpergewicht. unit:"s" = Zeit statt Wdh.; ps = pro Seite; next = schwerere Variante für die Progression
+const PROFILE={ziel:"Muskelaufbau + Bauch reduzieren",level:"Anfänger",freq:"3×/Woche",alter:37,gewicht:74};
+// unit:"s" = Zeit statt Wiederholungen; bw = Körpergewicht (kg optional)
 const DAYS=[
- {id:"O1",lab:"OK 1",name:"Oberkörper 1",focus:"Drücken & Ziehen",ex:[
-   {n:"Liegestütze",sets:3,reps:"8–15",rest:"90 s",next:"Füße erhöht (Decline) oder 3 Sek ablassen",
-    cue:"Körper eine Linie, Ellbogen ca. 45° zum Körper. Unter 8 Wdh.? Hände erhöht auf Sofa oder Fensterbank."},
-   {n:"Türrahmen-Rudern einarmig",ps:true,sets:3,reps:"10–15",rest:"60 s",next:"Füße näher an den Rahmen (flacher lehnen)",
-    cue:"In den Türrahmen stellen, Kante auf Brusthöhe greifen, Füße nah am Rahmen, mit gestrecktem Arm zurücklehnen. Brust zum Rahmen ziehen, Schulterblatt nach hinten."},
-   {n:"Pike-Liegestütze",sets:3,reps:"6–12",rest:"90 s",next:"Füße auf einem Stuhl erhöht",
-    cue:"Po hoch, Körper wie ein umgedrehtes V. Kopf senkt sich vor die Hände – das trifft die Schultern."},
-   {n:"Superman",sets:3,reps:"10–15",rest:"60 s",next:"Oben 3 Sek halten, Arme in Y-Form",
-    cue:"Bauchlage, Arme und Beine gleichzeitig leicht anheben, 2 Sek halten. Blick bleibt zum Boden."},
-   {n:"Stuhl-Dips",sets:3,reps:"8–15",rest:"60 s",next:"Beine gestreckt",
-    cue:"Hände auf eine stabile Stuhlkante (Stuhl an die Wand), Knie gebeugt. Nur bis die Oberarme waagerecht sind, Schultern tief."},
-   {n:"Bein-Curls im Sitzen",ps:true,sets:3,reps:"10–15",rest:"60 s",next:"Bein aktiv nach unten drücken, 3 Sek ablassen",
-    cue:"Auf die Stuhlkante setzen, Hand der gleichen Seite greift von unten hinters Knie. Bein mit dem Bizeps hochcurlen, Ellbogen am Körper. Bein locker = leicht, Bein drückt dagegen = schwer."}
+ {id:"A",name:"Tag A",focus:"Brust & Rücken",ex:[
+   {n:"Beinpresse (begrenzt, ~90°)",sets:3,reps:"10–12",rest:"120 s",safe:true,cue:"Knie nicht tiefer als 90°. Kontrolliert, kein Durchstrecken im Lockout."},
+   {n:"Brustpresse / KH-Bankdrücken",sets:3,reps:"8–12",rest:"90 s",cue:"Schulterblätter zusammen, Brust raus. Langsam ablassen."},
+   {n:"Latzug breit",sets:3,reps:"10–12",rest:"90 s",cue:"Zur oberen Brust ziehen, Ellbogen nach unten denken."},
+   {n:"Beinbeuger (Hamstring Curl)",sets:3,reps:"12–15",rest:"75 s",safe:true,cue:"Hüftdominant, entlastet das Knie."},
+   {n:"Bizeps-Curls (KH)",sets:3,reps:"10–12",rest:"60 s",cue:"Ellbogen am Körper, kein Schwung."},
+   {n:"Core: Plank",sets:3,reps:"30–45 s",rest:"45 s",unit:"s",bw:true,cue:"Unterarme unter den Schultern, Po und Bauch fest, Becken nicht durchhängen lassen."},
+   {n:"Core: Pallof Press (Kabel)",sets:3,reps:"10–12",rest:"45 s",cue:"Seitlich zum Kabelzug, Griff vor die Brust, Arme nach vorn strecken, ohne dass der Rumpf sich mitdreht. Beide Seiten."},
+   {n:"Cardio: Laufband mit Steigung",sets:1,reps:"20–30 min",unit:"min",rest:"–",bw:true,safe:true,cue:"4 km/h, 7–10 % Steigung. Nicht am Geländer festhalten. Meldet sich das Knie, Steigung runter statt aufhören."}
  ]},
- {id:"U1",lab:"UK 1",name:"Unterkörper 1",focus:"Beine & Po",ex:[
-   {n:"Stuhl-Kniebeuge",sets:3,reps:"10–15",rest:"90 s",safe:true,next:"3 Sek runter, 1 Sek am Stuhl pausieren",
-    cue:"Zum Stuhl setzen (nicht tiefer als 90°), nur kurz antippen, wieder hoch. Knie zeigen Richtung Zehen. Stechen = sofort stoppen."},
-   {n:"Einbeiniges Hüftheben am Sofa",ps:true,sets:3,reps:"10–15",rest:"60 s",safe:true,next:"Oben 3 Sek halten",
-    cue:"Schulterblätter an der Sofakante, ein Fuß am Boden. Hüfte hoch, bis Schulter–Hüfte–Knie eine Linie bilden. Oben Po fest."},
-   {n:"Einbeiniges Kreuzheben",ps:true,sets:3,reps:"8–12",rest:"60 s",safe:true,next:"3 Sek runter, ohne Wand",
-    cue:"Standbein leicht gebeugt, Oberkörper kippt nach vorn, hinteres Bein lang. Rücken gerade. Für die Balance an der Wand antippen."},
-   {n:"Wadenheben an der Stufe",sets:3,reps:"12–20",rest:"45 s",safe:true,next:"Einbeinig",
-    cue:"Fußballen auf die Stufenkante, ganz hoch, langsam tief. Am Geländer festhalten."}
+ {id:"B",name:"Tag B",focus:"Schultern & Arme",ex:[
+   {n:"Rumänisches Kreuzheben (RDL)",sets:3,reps:"8–10",rest:"120 s",safe:true,cue:"Hüftscharnier, Knie nur leicht gebeugt. Rücken gerade."},
+   {n:"Schulterdrücken Maschine / KH",sets:3,reps:"8–12",rest:"90 s",cue:"Nicht ins Hohlkreuz drücken, Rumpf fest."},
+   {n:"Sitzendes Rudern (Kabel)",sets:3,reps:"10–12",rest:"90 s",cue:"Schulterblätter zusammen, nicht mit dem Rücken reißen."},
+   {n:"Schrägbankdrücken KH",sets:3,reps:"8–12",rest:"90 s",cue:"Trifft obere Brust – gut gegen flache Brust."},
+   {n:"Trizeps-Drücken (Kabel)",sets:3,reps:"10–12",rest:"60 s",cue:"Ellbogen fixiert, voll durchstrecken."},
+   {n:"Core: Knieheben am Dip-Barren",sets:3,reps:"10–15",rest:"60 s",bw:true,cue:"Unterarme auf die Polster, Rücken an die Lehne. Knie kontrolliert Richtung Brust, Becken leicht einrollen, nicht schwingen."},
+   {n:"Core: Seitstütz",sets:3,reps:"20–30 s",rest:"45 s",unit:"s",bw:true,cue:"Pro Seite. Ellbogen unter der Schulter, Hüfte hoch. Zu schwer? Unteres Knie am Boden."},
+   {n:"Cardio: Laufband mit Steigung",sets:1,reps:"20–30 min",unit:"min",rest:"–",bw:true,safe:true,cue:"4 km/h, 7–10 % Steigung. Nicht am Geländer festhalten. Meldet sich das Knie, Steigung runter statt aufhören."}
  ]},
- {id:"O2",lab:"OK 2",name:"Oberkörper 2",focus:"Brust, Rücken & Arme",ex:[
-   {n:"Decline-Liegestütze",sets:3,reps:"6–12",rest:"90 s",next:"Unten 1 Sek Pause",
-    cue:"Füße auf Stuhl oder Sofa – trifft die obere Brust. Zu schwer? Normale Liegestütze."},
-   {n:"Türrahmen-Rudern beidhändig",sets:3,reps:"10–15",rest:"90 s",next:"Füße näher an den Rahmen (flacher lehnen)",
-    cue:"Mittig in die offene Tür stellen, mit beiden Händen links und rechts den Rahmen auf Brusthöhe greifen. Füße nah an den Rahmen, mit gestreckten Armen zurücklehnen, Brust nach vorn ziehen, Schulterblätter zusammen."},
-   {n:"Türrahmen-Curl einarmig",ps:true,sets:3,reps:"8–12",rest:"60 s",next:"Füße näher an den Rahmen",
-    cue:"Seitlich zum Türrahmen stellen, Kante auf Schulterhöhe greifen, zurücklehnen. Nur den Ellbogen beugen und dich zum Rahmen heranziehen – Oberarm bleibt still, das trifft den Bizeps."},
-   {n:"Breite Liegestütze",sets:3,reps:"8–15",rest:"60 s",next:"3 Sek ablassen",
-    cue:"Hände deutlich breiter als schulterbreit. Langsam runter, Brust fast zum Boden."},
-   {n:"Erhöhte Pike-Liegestütze",sets:3,reps:"6–10",rest:"90 s",next:"Füße höher",
-    cue:"Füße auf einem Stuhl, Hüfte über den Schultern. Zu schwer? Normale Pike-Liegestütze."},
-   {n:"Enge Liegestütze",sets:3,reps:"6–12",rest:"60 s",next:"Füße erhöht",
-    cue:"Hände eng unter der Brust, Ellbogen am Körper – trifft den Trizeps. Zu schwer? Hände erhöht."},
-   {n:"Trizeps-Strecken an der Wand",sets:3,reps:"10–15",rest:"60 s",next:"Füße weiter weg von der Wand",
-    cue:"Vor die Wand stellen, Unterarme auf Kopfhöhe an die Wand, Körper schräg. Nur die Ellbogen strecken und dich von der Wand wegdrücken – Oberarme bleiben ruhig."}
- ]},
- {id:"U2",lab:"UK 2",name:"Unterkörper 2",focus:"Beine & Hüfte",ex:[
-   {n:"Step-up auf niedrige Stufe",ps:true,sets:3,reps:"10–12",rest:"90 s",safe:true,next:"Langsamer runter (3 Sek)",
-    cue:"Unterste Treppenstufe (max. ca. 20 cm). Über die Ferse hochdrücken, kontrolliert runter. Knie bleibt über dem Fuß."},
-   {n:"Wandsitzen (hoch)",sets:3,reps:"30–45 s",unit:"s",rest:"60 s",safe:true,next:"Länger halten (bis 60 s)",
-    cue:"Rücken an der Wand, nur so tief, dass die Knie ca. 60° gebeugt sind – NICHT bis 90°. Muss schmerzfrei bleiben."},
-   {n:"Fersen-Brücke am Sofa",sets:3,reps:"10–15",rest:"60 s",safe:true,next:"Einbeinig",
-    cue:"Rückenlage, Fersen auf der Sofakante, Becken hoch. Trifft die Beinrückseite."},
-   {n:"Seitliches Beinheben im Liegen",ps:true,sets:3,reps:"12–20",rest:"45 s",safe:true,next:"Oben 2 Sek halten",
-    cue:"Seitenlage, oberes Bein gestreckt leicht nach hinten anheben, Zehen zeigen nach vorn. Trifft den seitlichen Po."},
-   {n:"Wadenheben einbeinig",ps:true,sets:3,reps:"10–15",rest:"45 s",safe:true,next:"3 Sek oben halten",
-    cue:"An der Stufe oder flach am Boden, an der Wand festhalten."}
+ {id:"C",name:"Tag C",focus:"Beine sicher & Volumen",ex:[
+   {n:"Hip Thrust (Langhantel)",sets:3,reps:"10–12",rest:"120 s",safe:true,cue:"Reine Hüftstreckung, kaum Kniebelastung. Oben Po anspannen."},
+   {n:"Brustpresse / Bankdrücken",sets:3,reps:"8–12",rest:"90 s",cue:"Andere Variante als Tag A wählen, wenn möglich."},
+   {n:"Klimmzug unterstützt / Latzug eng",sets:3,reps:"8–12",rest:"90 s",cue:"Voller Bewegungsumfang, oben kurz halten."},
+   {n:"Goblet-Squat zur Box (nicht tief)",sets:3,reps:"10–12",rest:"90 s",safe:true,cue:"Nur bis zur Box (knapp über 90°). Bei Stechen sofort stoppen."},
+   {n:"Seitheben (KH)",sets:3,reps:"12–15",rest:"60 s",cue:"Leicht starten – sauber statt schwer."},
+   {n:"Hammer-Curls",sets:3,reps:"10–12",rest:"60 s",cue:"Bizeps + Unterarm – gut für dünnere Arme."},
+   {n:"Core: Cable Crunch",sets:3,reps:"12–15",rest:"45 s",cue:"Knien vor dem Kabelzug, Seil am Kopf, Bauch einrollen – nicht aus der Hüfte ziehen. Polster unter die Knie."},
+   {n:"Core: Rückenstrecker (Hyperextension)",sets:3,reps:"10–15",rest:"60 s",bw:true,cue:"Nur bis zur geraden Linie hochkommen, nicht ins Hohlkreuz überstrecken. Stärkt den unteren Rücken."},
+   {n:"Cardio: Laufband mit Steigung",sets:1,reps:"20–30 min",unit:"min",rest:"–",bw:true,safe:true,cue:"4 km/h, 7–10 % Steigung. Nicht am Geländer festhalten. Meldet sich das Knie, Steigung runter statt aufhören."}
+
  ]}
 ];
-DAYS.forEach(d=>d.ex.forEach(e=>e.bw=true));
+
+/* Aufwärmen & Dehnen (gleich für alle Studio-Tage). sec = Haltezeit, side = pro Seite */
+const WARMUP=[
+ {n:"Locker einlaufen (Rad oder Laufband flach)",dose:"5 Min",sec:300,cue:"Leichtes Tempo, nur warm werden – nicht auspowern."},
+ {n:"Katze–Kuh",dose:"10×",cue:"Vierfüßler auf der Matte, Rücken abwechselnd rund und ins Hohlkreuz."},
+ {n:"Open Book",dose:"6× pro Seite",cue:"Seitenlage, Knie aufeinander, oberen Arm nach hinten aufklappen, Blick folgt."},
+ {n:"Scheibenwischer",dose:"10× im Wechsel",cue:"Rückenlage, Füße breit, beide Knie langsam links und rechts ablegen."}
+];
+const COOLDOWN=[
+ {n:"Brustdehnung am Pfosten",dose:"30 s pro Seite",sec:30,side:true,cue:"Unterarm auf Schulterhöhe an Rack oder Pfosten, kleiner Schritt nach vorn."},
+ {n:"Lat-Dehnung am Pfosten",dose:"30 s pro Seite",sec:30,side:true,cue:"Pfosten auf Hüfthöhe greifen, Hüfte nach hinten-außen schieben, bis die Seite zieht."},
+ {n:"Hüftbeuger-Dehnung (Knie auf Polster)",dose:"45 s pro Seite",sec:45,side:true,cue:"Kniender Ausfallschritt, Po fest, Becken nach vorn. Matte oder Polster unters Knie."},
+ {n:"Gesäß-Dehnung (Figur 4)",dose:"45 s pro Seite",sec:45,side:true,cue:"Rückenlage, Knöchel übers Knie, unteres Bein zur Brust ziehen."},
+ {n:"Beinrückseite liegend",dose:"45 s pro Seite",sec:45,side:true,cue:"Rückenlage, gestrecktes Bein mit den Händen oder einem Band hochziehen. Knie darf leicht gebeugt bleiben."},
+ {n:"Schmetterling im Liegen",dose:"60 s",sec:60,cue:"Fußsohlen zusammen, Knie nach außen fallen lassen – nicht drücken."},
+ {n:"Nacken seitlich",dose:"30 s pro Seite",sec:30,side:true,cue:"Ohr Richtung Schulter, Gegenschulter tief."},
+ {n:"Kindshaltung",dose:"60 s",sec:60,cue:"Arme lang, Stirn ablegen. Knie zwickt? Kissen zwischen Po und Fersen."}
+];
 const ALL_EX=[]; DAYS.forEach(d=>d.ex.forEach(e=>{if(!ALL_EX.find(x=>x.n===e.n))ALL_EX.push({...e,day:d.id});}));
 
 /* ---------- Helfer ---------- */
@@ -306,11 +320,11 @@ const exByName=n=>ALL_EX.find(e=>e.n===n);
 
 /* ---------- Speicher (Gerät) ---------- */
 const KEY="kraftplan_v2", OLD="kraftplan_v1";
-let state={view:"train",day:"O1",draft:{},history:[],legacy:{},progEx:ALL_EX[1].n,open:null};
+let state={view:"train",day:"A",draft:{},history:[],legacy:{},progEx:ALL_EX[1].n,open:null};
 function load(){
   try{
     const raw=localStorage.getItem(KEY);
-    if(raw){const s=JSON.parse(raw);Object.assign(state,{draft:s.draft||{},history:s.history||[],legacy:s.legacy||{},day:DAYS.some(d=>d.id===s.day)?s.day:"O1",progEx:ALL_EX.some(x=>x.n===s.progEx)?s.progEx:state.progEx});}
+    if(raw){const s=JSON.parse(raw);Object.assign(state,{draft:s.draft||{},history:s.history||[],legacy:s.legacy||{},day:s.day||"A",progEx:s.progEx||state.progEx});}
     else{ // Migration aus der alten Version: gespeicherte Gewichte als Startwerte übernehmen
       const o=JSON.parse(localStorage.getItem(OLD)||"null");
       if(o&&o.weights){DAYS.forEach(d=>d.ex.forEach((e,i)=>{const w=o.weights[d.id+"-"+i];if(w)state.legacy[e.n]=w;}));}
@@ -324,6 +338,7 @@ function draftOf(dayId){
   const day=DAYS.find(d=>d.id===dayId);
   let dr=state.draft[dayId];
   if(!dr){dr=state.draft[dayId]={start:null,sets:{}};}
+  dr.wu=dr.wu||[];dr.cd=dr.cd||[];
   day.ex.forEach((e,i)=>{if(!dr.sets[i])dr.sets[i]=Array.from({length:e.sets},()=>({kg:"",reps:"",done:false}));});
   return dr;
 }
@@ -339,7 +354,6 @@ function suggest(e){
   const top=Math.max(...last.sets.map(s=>s.kg||0));
   const allHit=last.sets.length>=e.sets&&last.sets.every(s=>(s.reps||0)>=hi);
   if(allHit&&top>0&&!e.bw)return{kg:top+2.5,reps:lo,up:true,last};
-  if(allHit&&e.bw)return{kg:null,reps:lo,up:true,next:e.next,last};
   const lastReps=last.sets[0]?.reps;
   return{kg:top||null,reps:lastReps??lo,up:false,allHit,last};
 }
@@ -353,7 +367,7 @@ function metric(e,sets){
     return{val:top,e1:best,unit:"kg",label:"Top-Gewicht"};
   }
   const r=Math.max(...sets.map(s=>s.reps||0));
-  return{val:r,e1:null,unit:e?.unit==="s"?"s":"Wdh",label:e?.unit==="s"?"Längste Zeit":"Meiste Wdh."};
+  return{val:r,e1:null,unit:e?.unit==="s"?"s":e?.unit==="min"?"min":"Wdh",label:e?.unit==="s"?"Längste Zeit":e?.unit==="min"?"Längste Dauer":"Meiste Wdh."};
 }
 function seriesFor(name){
   const e=exByName(name);const out=[];
@@ -371,55 +385,68 @@ function header(){
       <div class="logo">${I.dumbbell}<span>KRAFTPLAN</span></div>
       <span class="knee">${I.shield} Knieschonend</span>
     </div>
-    <h1 class="title">${{train:"Dein 4-Tage-Plan",hist:"Verlauf",prog:"Fortschritt",info:"Ernährung & Regeln"}[state.view]}</h1>
+    <h1 class="title">${{train:"Dein 3-Tage-Plan",hist:"Verlauf",prog:"Fortschritt",info:"Ernährung & Regeln"}[state.view]}</h1>
     <div class="meta">
       <span>${I.target} ${PROFILE.ziel}</span><span>${PROFILE.level}</span>
-      <span>${PROFILE.freq}</span><span>${PROFILE.ort}</span><span>${PROFILE.alter} J · ${PROFILE.gewicht} kg</span>
+      <span>${PROFILE.freq}</span><span>${PROFILE.alter} J · ${PROFILE.gewicht} kg</span>
     </div>
   </header>`;
 }
 
+function blockHTML(kind,list,title,meta){
+  const dr=draftOf(state.day),done=dr[kind];
+  const n=list.filter((_,i)=>done[i]).length;
+  return `<div class="blk-h"><span>${title}</span><span class="bar-pct">${n}/${list.length} · ${meta}</span></div>
+  <div class="routine">${list.map((x,i)=>`<div class="rt ${done[i]?"ok":""}">
+      <button class="rt-dot" data-blk="${kind}" data-i="${i}">${done[i]?I.check:""}</button>
+      <div class="rt-t"><b>${esc(x.n)}</b><span>${esc(x.dose)} · ${esc(x.cue)}</span></div>
+      ${x.sec?`<button class="rt-go" data-hold="${x.sec}" data-label="${esc(x.n)}${x.side?" (eine Seite)":""}">${I.clock}${x.sec>=60?Math.round(x.sec/60)+" Min":x.sec+" s"}</button>`:""}
+    </div>`).join("")}</div>`;
+}
 function renderTrain(){
   const day=DAYS.find(d=>d.id===state.day);
   const dr=draftOf(day.id);
   let html=`<nav class="tabs">${DAYS.map(d=>{
       const lh=[...state.history].reverse().find(h=>h.day===d.id);
       return `<button class="tab ${state.day===d.id?'active':''}" data-day-tab="${d.id}">
-      <span class="id"><span style="white-space:nowrap">${d.lab||d.id}</span>${lh?`<small>${dshort(lh.date)}</small>`:""}</span><span class="fc">${esc(d.focus)}</span></button>`;}).join("")}</nav>`;
+      <span class="id">${d.id}${lh?`<small>${dshort(lh.date)}</small>`:""}</span><span class="fc">${esc(d.focus)}</span></button>`;}).join("")}</nav>`;
   const total=day.ex.reduce((s,e)=>s+e.sets,0);
   const comp=day.ex.reduce((s,e,i)=>s+dr.sets[i].filter(x=>x.done).length,0);
   const pct=total?Math.round(comp/total*100):0;
   html+=`<main class="main">
     <div class="prow"><div class="plabel">${day.name} · ${esc(day.focus)}</div><span class="bar-pct">${comp}/${total} Sätze</span></div>
-    <div class="bar"><div class="bar-fill" style="width:${pct}%"></div></div>`;
+    <div class="bar"><div class="bar-fill" style="width:${pct}%"></div></div>
+    ${blockHTML("wu",WARMUP,"1 · Aufwärmen","ca. 8 Min")}
+    <div class="blk-h"><span>2 · Kraft, Core &amp; Laufband</span></div>`;
   day.ex.forEach((e,i)=>{
-    const sg=suggest(e), unitL=e.unit==="s"?"Sek.":"Wdh.";
+    const sg=suggest(e), unitL=e.unit==="s"?"Sek.":e.unit==="min"?"Min.":"Wdh.";
     const lastTxt=sg.last?`Letztes Mal (${dshort(sg.last.date)}): `+sg.last.sets.map(s=>(s.kg?fmt(s.kg)+"×":"")+(s.reps??"–")).join(" · "):"";
     html+=`<div class="ex">
       <div class="ex-head">
         <div class="ex-name">${esc(e.n)}${e.safe?`<span class="safe">${I.shield} knieschonend</span>`:""}</div>
-        <div class="scheme"><span class="sr">${e.sets}×${esc(e.reps)}</span><span class="rest">Pause ${e.rest}</span></div>
+        <div class="scheme"><span class="sr">${e.unit==="min"?esc(e.reps):e.sets+"×"+esc(e.reps)}</span>${e.rest==="–"?"":`<span class="rest">Pause ${e.rest}</span>`}</div>
       </div>
       ${lastTxt?`<p class="last">${esc(lastTxt)}</p>`:""}
-      ${sg.up?(sg.next?`<span class="hint">${I.up} Alle Sätze geschafft – nächste Stufe: ${esc(sg.next)}</span>`:`<span class="hint">${I.up} Alle Sätze geschafft – heute ${fmt(sg.kg)} kg</span>`):""}
-      <div class="setgrid${e.bw?" bw":""}">
-        <span class="hdr">Satz</span>${e.bw?"":`<span class="hdr" style="text-align:right">kg</span>`}<span class="hdr" style="text-align:right">${unitL}${e.ps?" pro Seite":""}</span>
+      ${sg.up?`<span class="hint">${I.up} Alle Sätze geschafft – heute ${fmt(sg.kg)} kg</span>`:""}
+      <div class="setgrid${e.unit==="min"?" one":""}">
+        <span class="hdr">Satz</span>${e.unit==="min"?"":`<span class="hdr" style="text-align:right">kg${e.bw?" (opt.)":""}</span>`}<span class="hdr" style="text-align:right">${unitL}</span>
         ${dr.sets[i].map((s,k)=>`
           <button class="dot ${s.done?'done':''}" data-ex="${i}" data-set="${k}">${s.done?I.check:(k+1)}</button>
-          ${e.bw?"":`<input class="num" type="text" inputmode="decimal" data-f="kg" data-ex="${i}" data-set="${k}" value="${esc(s.kg)}" placeholder="${sg.kg!=null?fmt(sg.kg):"kg"}">`}
+          ${e.unit==="min"?"":`<input class="num" type="text" inputmode="decimal" data-f="kg" data-ex="${i}" data-set="${k}" value="${esc(s.kg)}" placeholder="${sg.kg!=null?fmt(sg.kg):(e.bw?"–":"kg")}">`}
           <input class="num" type="text" inputmode="numeric" data-f="reps" data-ex="${i}" data-set="${k}" value="${esc(s.reps)}" placeholder="${sg.reps??""}">`).join("")}
       </div>
       <p class="cue">${esc(e.cue)}</p>
     </div>`;
   });
+  html+=blockHTML("cd",COOLDOWN,"3 · Dehnen","ca. 12 Min");
   html+=`<div class="actions">
       <button class="btn ghost" data-act="discard">${I.reset} Verwerfen</button>
       <button class="btn primary" data-act="finish">${I.save} Training speichern</button>
     </div>
     <p class="note" style="margin-top:12px">Tipp: Satz-Nummer antippen = erledigt. Leere Felder werden mit dem grauen Vorschlag (letztes Mal) gefüllt, die Pause startet automatisch.</p>
     <div class="card cardio"><div class="card-ic">${I.foot}</div><div>
-      <h3>Zusätzlich für den Bauch: Cardio</h3>
-      <p>2×/Woche 20–30 Min kniefreundlich: zügiges Gehen mit Steigung, Rad/Ergometer oder dein schmerzfreier 15-Min-Intervalllauf. Unterstützt – der Hauptbauch-Hebel bleibt die Ernährung.</p>
+      <h3>Reihenfolge im Studio</h3>
+      <p>Aufwärmen (Mobilisieren, 5 Min) → Kraft → Core → Laufband 20–30 Min → Dehnen. Das Laufband verbrennt pro 30 Min grob 200–250 kcal – hilfreich, aber der Hauptbauch-Hebel bleibt die Ernährung.</p>
     </div></div></main>`;
   return html;
 }
@@ -430,7 +457,7 @@ function renderHist(){
   const vol=H.filter(h=>new Date(h.date)>=ws).reduce((s,h)=>s+sessVolume(h),0);
   let html=`<main class="main solo">
     <div class="stats">
-      <div class="stat ${week>=4?'hot':''}"><b>${week}/4</b><span>diese Woche</span></div>
+      <div class="stat ${week>=3?'hot':''}"><b>${week}/3</b><span>diese Woche</span></div>
       <div class="stat"><b>${H.length}</b><span>Trainings gesamt</span></div>
       <div class="stat"><b>${vol>=1000?fmt(vol/1000)+"t":fmt(vol)}</b><span>Volumen Woche (kg)</span></div>
     </div>
@@ -446,8 +473,8 @@ function renderHist(){
     const open=state.open===h.id, d=DAYS.find(d=>d.id===h.day);
     const nSets=h.ex.reduce((s,x)=>s+x.sets.length,0), prs=prIn[h.id]?.size||0;
     html+=`<div class="sess"><div class="sess-h" data-open="${h.id}">
-        <div class="badge" style="font-size:14px">${d?d.lab.replace(" ",""):h.day}</div>
-        <div class="sess-t"><b>${dlong(h.date)}</b><span>${esc(d?d.focus:"")}${h.dur?` · ${h.dur} Min`:""}${prs?` · <span class="pr">${prs} Rekord${prs>1?"e":""}</span>`:""}</span></div>
+        <div class="badge">${h.day}</div>
+        <div class="sess-t"><b>${dlong(h.date)}</b><span>${esc(d?d.focus:"")}${h.dur?` · ${h.dur} Min`:""}${h.cd?` · Dehnen ${h.cd}/${COOLDOWN.length}`:""}${prs?` · <span class="pr">${prs} Rekord${prs>1?"e":""}</span>`:""}</span></div>
         <div class="sess-v"><b>${fmt(sessVolume(h))} kg</b>${nSets} Sätze</div>
       </div>`;
     if(open){
@@ -523,10 +550,8 @@ function renderInfo(){
       <li><strong>Schlaf & Alkohol:</strong> 7–8 h, Alkohol runter.</li></ul></div></div>
     <div class="card"><div class="card-ic">${I.chev}</div><div>
       <h3>Progression</h3>
-      <p><strong>Ohne Gewichte:</strong> Schaffst du bei allen Sätzen das obere Wdh.-Ende sauber, wechselst du zur schwereren Variante und startest wieder am unteren Ende. Die App zeigt dir die nächste Stufe automatisch an.</p>
-      <p><strong>Zu schwer?</strong> Die leichtere Variante steht im Hinweis der Übung (z. B. Hände erhöht).</p>
-      <p><strong>Saubere Technik vor mehr Wiederholungen</strong> – besonders mit dem Knie.</p>
-      <p><strong>Core</strong> trainierst du in deiner Abendroutine – deshalb hier keine Bauchübungen.</p></div></div>
+      <p><strong>Doppelte Progression:</strong> Schaffst du bei allen Sätzen das obere Wdh.-Ende sauber, nächstes Mal +2,5 kg und wieder am unteren Ende starten. Die App zeigt dir das automatisch an.</p>
+      <p><strong>Form vor Gewicht</strong> – besonders mit dem Knie.</p></div></div>
     <div class="card"><div class="card-ic">${I.info}</div><div>
       <h3>Erwartung</h3>
       <p>Sichtbare Bauchveränderung realistisch in 4–6 Monaten, nicht Wochen. Muskelaufbau + Fettabbau gleichzeitig ist langsamer als nur eins – in deiner Lage aber machbar.</p></div></div>
@@ -545,7 +570,7 @@ function render(){
 }
 
 /* ---------- Pausen-Timer ---------- */
-let timer={end:0,total:0,label:"",iv:null,ended:false};
+let timer={end:0,total:0,label:"",iv:null,ended:false,mode:"rest"};
 let audio=null;
 function beep(){
   try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();
@@ -555,8 +580,8 @@ function beep(){
   }catch(e){}
   if(navigator.vibrate)navigator.vibrate([200,100,200]);
 }
-function startTimer(sec,label){
-  timer.end=Date.now()+sec*1000;timer.total=sec;timer.label=label;timer.ended=false;
+function startTimer(sec,label,mode){
+  timer.end=Date.now()+sec*1000;timer.total=sec;timer.label=label;timer.ended=false;timer.mode=mode||"rest";
   $("timer").classList.add("on");$("timer").classList.remove("end");
   clearInterval(timer.iv);timer.iv=setInterval(tick,250);tick();
 }
@@ -564,7 +589,7 @@ function stopTimer(){clearInterval(timer.iv);$("timer").classList.remove("on","e
 function tick(){
   const left=Math.max(0,Math.round((timer.end-Date.now())/1000));
   $("tt").textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0");
-  $("tl").textContent=left?("Pause · nächster Satz: "+timer.label):"Los geht’s – nächster Satz!";
+  $("tl").textContent=timer.mode==="hold"?(left?("Halten · "+timer.label):"Fertig – Seite wechseln oder weiter"):(left?("Pause · nächster Satz: "+timer.label):"Los geht’s – nächster Satz!");
   $("tbar").style.width=(timer.total?(100*left/timer.total):0)+"%";
   if(!left&&!timer.ended){timer.ended=true;$("timer").classList.add("end");beep();setTimeout(()=>{if(timer.ended)stopTimer();},6000);}
 }
@@ -588,7 +613,7 @@ function toggleSet(i,k){
     // Label für den Timer: nächster offener Satz
     let next=null;
     for(let a=i;a<day.ex.length&&!next;a++){const ss=dr.sets[a];for(let b=(a===i?k+1:0);b<ss.length;b++){if(!ss[b].done){next=day.ex[a].n+(day.ex[a].sets>1?` (Satz ${b+1})`:"");break;}}}
-    if(next)startTimer(restSec(e.rest),next);else{stopTimer();toast("Alle Sätze erledigt – jetzt speichern 💪");}
+    if(next&&e.rest!=="–")startTimer(restSec(e.rest),next);else if(next)stopTimer();else{stopTimer();toast("Alle Sätze erledigt – jetzt speichern 💪");}
   }else s.done=false;
   save();render();
 }
@@ -600,7 +625,8 @@ function finish(){
   const done=day.ex.reduce((s,e,i)=>s+dr.sets[i].filter(x=>x.done).length,0),total=day.ex.reduce((s,e)=>s+e.sets,0);
   if(done<total&&!confirm(`Erst ${done} von ${total} Sätzen abgehakt. Trotzdem speichern?`))return;
   const now=new Date(),start=dr.start?new Date(dr.start):now;
-  const h={id:"s"+now.getTime(),date:now.toISOString(),day:day.id,dur:Math.max(1,Math.round((now-start)/60000)),ex};
+  const h={id:"s"+now.getTime(),date:now.toISOString(),day:day.id,dur:Math.max(1,Math.round((now-start)/60000)),ex,
+    wu:dr.wu.filter(Boolean).length,cd:dr.cd.filter(Boolean).length};
   if(!dr.start)delete h.dur;
   state.history.push(h);delete state.draft[day.id];
   stopTimer();state.view="hist";state.open=h.id;save();render();window.scrollTo(0,0);toast("Training gespeichert ✓");
@@ -634,6 +660,8 @@ document.addEventListener("click",ev=>{
   const nv=t.closest("[data-view]");if(nv){state.view=nv.dataset.view;render();window.scrollTo(0,0);return;}
   const dt=t.closest("[data-day-tab]");if(dt){state.day=dt.dataset.dayTab;save();render();return;}
   const dot=t.closest(".dot");if(dot){toggleSet(+dot.dataset.ex,+dot.dataset.set);return;}
+  const bk=t.closest("[data-blk]");if(bk){const dr=draftOf(state.day),k=bk.dataset.blk,i=+bk.dataset.i;dr[k][i]=!dr[k][i];if(!dr.start)dr.start=new Date().toISOString();save();render();return;}
+  const hd=t.closest("[data-hold]");if(hd){startTimer(+hd.dataset.hold,hd.dataset.label,"hold");return;}
   const op=t.closest("[data-open]");if(op){state.open=state.open===op.dataset.open?null:op.dataset.open;render();return;}
   const del=t.closest("[data-del]");if(del){if(confirm("Dieses Training endgültig löschen?")){state.history=state.history.filter(h=>h.id!==del.dataset.del);save();render();}return;}
   const pg=t.closest("[data-prog]");if(pg){state.progEx=pg.dataset.prog;save();render();window.scrollTo(0,0);return;}
