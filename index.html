@@ -258,6 +258,7 @@ const DAYS=[
    {n:"Latzug breit",sets:3,reps:"10–12",rest:"90 s",cue:"Zur oberen Brust ziehen, Ellbogen nach unten denken."},
    {n:"Beinbeuger (Hamstring Curl)",sets:3,reps:"12–15",rest:"75 s",safe:true,cue:"Hüftdominant, entlastet das Knie."},
    {n:"Bizeps-Curls (KH)",sets:3,reps:"10–12",rest:"60 s",cue:"Ellbogen am Körper, kein Schwung."},
+   {n:"Seitheben vorgebeugt (KH)",sets:3,reps:"12–15",rest:"60 s",cue:"Oberkörper vorgebeugt oder Brust auf der Schrägbank, Arme seitlich anheben. Trifft die hintere Schulter – wichtig gegen runde Schultern."},
    {n:"Core: Plank",sets:3,reps:"30–45 s",rest:"45 s",unit:"s",bw:true,cue:"Unterarme unter den Schultern, Po und Bauch fest, Becken nicht durchhängen lassen."},
    {n:"Core: Pallof Press (Kabel)",sets:3,reps:"10–12",rest:"45 s",cue:"Seitlich zum Kabelzug, Griff vor die Brust, Arme nach vorn strecken, ohne dass der Rumpf sich mitdreht. Beide Seiten."},
    {n:"Cardio: Laufband mit Steigung",sets:1,reps:"20–30 min",unit:"min",rest:"–",bw:true,safe:true,cue:"4 km/h, 7–10 % Steigung. Nicht am Geländer festhalten. Meldet sich das Knie, Steigung runter statt aufhören."}
@@ -268,17 +269,19 @@ const DAYS=[
    {n:"Sitzendes Rudern (Kabel)",sets:3,reps:"10–12",rest:"90 s",cue:"Schulterblätter zusammen, nicht mit dem Rücken reißen."},
    {n:"Schrägbankdrücken KH",sets:3,reps:"8–12",rest:"90 s",cue:"Trifft obere Brust – gut gegen flache Brust."},
    {n:"Trizeps-Drücken (Kabel)",sets:3,reps:"10–12",rest:"60 s",cue:"Ellbogen fixiert, voll durchstrecken."},
+   {n:"Wadenheben stehend",sets:3,reps:"12–15",rest:"60 s",safe:true,cue:"An der Maschine oder Stufe, Knie gestreckt aber nicht durchgedrückt. Oben 1 Sek halten."},
    {n:"Core: Knieheben am Dip-Barren",sets:3,reps:"10–15",rest:"60 s",bw:true,cue:"Unterarme auf die Polster, Rücken an die Lehne. Knie kontrolliert Richtung Brust, Becken leicht einrollen, nicht schwingen."},
    {n:"Core: Seitstütz",sets:3,reps:"20–30 s",rest:"45 s",unit:"s",bw:true,cue:"Pro Seite. Ellbogen unter der Schulter, Hüfte hoch. Zu schwer? Unteres Knie am Boden."},
    {n:"Cardio: Laufband mit Steigung",sets:1,reps:"20–30 min",unit:"min",rest:"–",bw:true,safe:true,cue:"4 km/h, 7–10 % Steigung. Nicht am Geländer festhalten. Meldet sich das Knie, Steigung runter statt aufhören."}
  ]},
  {id:"C",name:"Tag C",focus:"Beine sicher & Volumen",ex:[
    {n:"Hip Thrust (Langhantel)",sets:3,reps:"10–12",rest:"120 s",safe:true,cue:"Reine Hüftstreckung, kaum Kniebelastung. Oben Po anspannen."},
-   {n:"Brustpresse / Bankdrücken",sets:3,reps:"8–12",rest:"90 s",cue:"Andere Variante als Tag A wählen, wenn möglich."},
+   {n:"Fliegende Schrägbank (KH oder Kabel)",sets:3,reps:"10–12",rest:"75 s",cue:"Arme leicht gebeugt, weit öffnen bis die Brust dehnt, oben zusammenführen. Leichter als Drücken – sauber statt schwer."},
    {n:"Klimmzug unterstützt / Latzug eng",sets:3,reps:"8–12",rest:"90 s",cue:"Voller Bewegungsumfang, oben kurz halten."},
    {n:"Goblet-Squat zur Box (nicht tief)",sets:3,reps:"10–12",rest:"90 s",safe:true,cue:"Nur bis zur Box (knapp über 90°). Bei Stechen sofort stoppen."},
    {n:"Seitheben (KH)",sets:3,reps:"12–15",rest:"60 s",cue:"Leicht starten – sauber statt schwer."},
    {n:"Hammer-Curls",sets:3,reps:"10–12",rest:"60 s",cue:"Bizeps + Unterarm – gut für dünnere Arme."},
+   {n:"Trizeps-Strecken über Kopf (Kabel)",sets:3,reps:"10–12",rest:"60 s",cue:"Rücken zum Kabelzug, Seil hinter dem Kopf, Ellbogen zeigen nach vorn. Trifft den langen Trizepskopf – den das Trizeps-Drücken kaum erreicht."},
    {n:"Core: Cable Crunch",sets:3,reps:"12–15",rest:"45 s",cue:"Knien vor dem Kabelzug, Seil am Kopf, Bauch einrollen – nicht aus der Hüfte ziehen. Polster unter die Knie."},
    {n:"Core: Rückenstrecker (Hyperextension)",sets:3,reps:"10–15",rest:"60 s",bw:true,cue:"Nur bis zur geraden Linie hochkommen, nicht ins Hohlkreuz überstrecken. Stärkt den unteren Rücken."},
    {n:"Cardio: Laufband mit Steigung",sets:1,reps:"20–30 min",unit:"min",rest:"–",bw:true,safe:true,cue:"4 km/h, 7–10 % Steigung. Nicht am Geländer festhalten. Meldet sich das Knie, Steigung runter statt aufhören."}
@@ -324,7 +327,7 @@ let state={view:"train",day:"A",draft:{},history:[],legacy:{},progEx:ALL_EX[1].n
 function load(){
   try{
     const raw=localStorage.getItem(KEY);
-    if(raw){const s=JSON.parse(raw);Object.assign(state,{draft:s.draft||{},history:s.history||[],legacy:s.legacy||{},day:s.day||"A",progEx:s.progEx||state.progEx});}
+    if(raw){const s=JSON.parse(raw);Object.assign(state,{draft:s.draft||{},history:s.history||[],legacy:s.legacy||{},day:DAYS.some(d=>d.id===s.day)?s.day:"A",progEx:ALL_EX.some(x=>x.n===s.progEx)?s.progEx:state.progEx});}
     else{ // Migration aus der alten Version: gespeicherte Gewichte als Startwerte übernehmen
       const o=JSON.parse(localStorage.getItem(OLD)||"null");
       if(o&&o.weights){DAYS.forEach(d=>d.ex.forEach((e,i)=>{const w=o.weights[d.id+"-"+i];if(w)state.legacy[e.n]=w;}));}
