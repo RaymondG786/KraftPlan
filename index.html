@@ -145,6 +145,10 @@ h1.title{font-family:'Archivo';font-weight:900;font-size:34px;line-height:1;
 .rt-go{flex:none;display:inline-flex;align-items:center;gap:4px;border:1.5px solid var(--ink);background:var(--surface);border-radius:999px;
   padding:6px 10px;font-family:'IBM Plex Mono';font-size:12px;font-weight:600;cursor:pointer;margin-top:1px;}
 .rt-go svg{width:13px;height:13px;}
+.pre{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;color:var(--care);background:var(--care-bg);border-radius:8px;padding:6px 6px 6px 9px;}
+.pre>svg{width:14px;height:14px;flex:none;}
+.pre span{flex:1;line-height:1.35;} .pre b{font-weight:600;}
+.pre .rt-go{padding:4px 9px;font-size:11px;border-color:var(--care);color:var(--care);}
 /* Stats */
 .h2{font-family:'Archivo';font-weight:900;font-size:20px;margin:0 0 12px;}
 .h3{font-family:'Archivo';font-weight:700;font-size:14px;margin:22px 0 10px;}
@@ -253,35 +257,35 @@ const PROFILE={ziel:"Muskelaufbau + Bauch reduzieren",level:"Anfänger",freq:"3�
 // unit:"s" = Zeit statt Wiederholungen; bw = Körpergewicht (kg optional)
 const DAYS=[
  {id:"A",name:"Tag A",focus:"Brust & Rücken",ex:[
-   {n:"Beinpresse (begrenzt, ~90°)",sets:3,reps:"10–12",rest:"120 s",safe:true,cue:"Knie nicht tiefer als 90°. Kontrolliert, kein Durchstrecken im Lockout."},
-   {n:"Brustpresse / KH-Bankdrücken",sets:3,reps:"8–12",rest:"90 s",cue:"Schulterblätter zusammen, Brust raus. Langsam ablassen."},
-   {n:"Latzug breit",sets:3,reps:"10–12",rest:"90 s",cue:"Zur oberen Brust ziehen, Ellbogen nach unten denken."},
-   {n:"Beinbeuger (Hamstring Curl)",sets:3,reps:"12–15",rest:"75 s",safe:true,cue:"Hüftdominant, entlastet das Knie."},
-   {n:"Bizeps-Curls (KH)",sets:3,reps:"10–12",rest:"60 s",cue:"Ellbogen am Körper, kein Schwung."},
-   {n:"Seitheben vorgebeugt (KH)",sets:3,reps:"12–15",rest:"60 s",cue:"Oberkörper vorgebeugt oder Brust auf der Schrägbank, Arme seitlich anheben. Trifft die hintere Schulter – wichtig gegen runde Schultern."},
+   {n:"Beinpresse (begrenzt, ~90°)",pre:"Gesäß im Stehen (Figur 4)",sets:3,reps:"10–12",rest:"120 s",safe:true,cue:"Knie nicht tiefer als 90°. Kontrolliert, kein Durchstrecken im Lockout."},
+   {n:"Brustpresse / KH-Bankdrücken",pre:"Brust am Pfosten",sets:3,reps:"8–12",rest:"90 s",cue:"Schulterblätter zusammen, Brust raus. Langsam ablassen."},
+   {n:"Latzug breit",pre:"Lat am Pfosten",sets:3,reps:"10–12",rest:"90 s",cue:"Zur oberen Brust ziehen, Ellbogen nach unten denken."},
+   {n:"Beinbeuger (Hamstring Curl)",pre:"Beinrückseite (Ferse auf Bank)",sets:3,reps:"12–15",rest:"75 s",safe:true,cue:"Hüftdominant, entlastet das Knie."},
+   {n:"Bizeps-Curls (KH)",pre:"Bizeps an der Wand",sets:3,reps:"10–12",rest:"60 s",cue:"Ellbogen am Körper, kein Schwung."},
+   {n:"Seitheben vorgebeugt (KH)",pre:"Hintere Schulter (Arm quer vor die Brust)",sets:3,reps:"12–15",rest:"60 s",cue:"Oberkörper vorgebeugt oder Brust auf der Schrägbank, Arme seitlich anheben. Trifft die hintere Schulter – wichtig gegen runde Schultern."},
    {n:"Core: Plank",sets:3,reps:"30–45 s",rest:"45 s",unit:"s",bw:true,cue:"Unterarme unter den Schultern, Po und Bauch fest, Becken nicht durchhängen lassen."},
    {n:"Core: Pallof Press (Kabel)",sets:3,reps:"10–12",rest:"45 s",cue:"Seitlich zum Kabelzug, Griff vor die Brust, Arme nach vorn strecken, ohne dass der Rumpf sich mitdreht. Beide Seiten."},
    {n:"Cardio: Laufband mit Steigung",sets:1,reps:"20–30 min",unit:"min",rest:"–",bw:true,safe:true,cue:"4 km/h, 7–10 % Steigung. Nicht am Geländer festhalten. Meldet sich das Knie, Steigung runter statt aufhören."}
  ]},
  {id:"B",name:"Tag B",focus:"Schultern & Arme",ex:[
-   {n:"Rumänisches Kreuzheben (RDL)",sets:3,reps:"8–10",rest:"120 s",safe:true,cue:"Hüftscharnier, Knie nur leicht gebeugt. Rücken gerade."},
-   {n:"Schulterdrücken Maschine / KH",sets:3,reps:"8–12",rest:"90 s",cue:"Nicht ins Hohlkreuz drücken, Rumpf fest."},
-   {n:"Sitzendes Rudern (Kabel)",sets:3,reps:"10–12",rest:"90 s",cue:"Schulterblätter zusammen, nicht mit dem Rücken reißen."},
-   {n:"Schrägbankdrücken KH",sets:3,reps:"8–12",rest:"90 s",cue:"Trifft obere Brust – gut gegen flache Brust."},
-   {n:"Trizeps-Drücken (Kabel)",sets:3,reps:"10–12",rest:"60 s",cue:"Ellbogen fixiert, voll durchstrecken."},
-   {n:"Wadenheben stehend",sets:3,reps:"12–15",rest:"60 s",safe:true,cue:"An der Maschine oder Stufe, Knie gestreckt aber nicht durchgedrückt. Oben 1 Sek halten."},
+   {n:"Rumänisches Kreuzheben (RDL)",pre:"Beinrückseite (Ferse auf Bank)",sets:3,reps:"8–10",rest:"120 s",safe:true,cue:"Hüftscharnier, Knie nur leicht gebeugt. Rücken gerade."},
+   {n:"Schulterdrücken Maschine / KH",pre:"Vordere Schulter am Pfosten",sets:3,reps:"8–12",rest:"90 s",cue:"Nicht ins Hohlkreuz drücken, Rumpf fest."},
+   {n:"Sitzendes Rudern (Kabel)",pre:"Lat am Pfosten",sets:3,reps:"10–12",rest:"90 s",cue:"Schulterblätter zusammen, nicht mit dem Rücken reißen."},
+   {n:"Schrägbankdrücken KH",pre:"Brust am Pfosten",sets:3,reps:"8–12",rest:"90 s",cue:"Trifft obere Brust – gut gegen flache Brust."},
+   {n:"Trizeps-Drücken (Kabel)",pre:"Trizeps über Kopf",sets:3,reps:"10–12",rest:"60 s",cue:"Ellbogen fixiert, voll durchstrecken."},
+   {n:"Wadenheben stehend",pre:"Wade an der Wand",sets:3,reps:"12–15",rest:"60 s",safe:true,cue:"An der Maschine oder Stufe, Knie gestreckt aber nicht durchgedrückt. Oben 1 Sek halten."},
    {n:"Core: Knieheben am Dip-Barren",sets:3,reps:"10–15",rest:"60 s",bw:true,cue:"Unterarme auf die Polster, Rücken an die Lehne. Knie kontrolliert Richtung Brust, Becken leicht einrollen, nicht schwingen."},
    {n:"Core: Seitstütz",sets:3,reps:"20–30 s",rest:"45 s",unit:"s",bw:true,cue:"Pro Seite. Ellbogen unter der Schulter, Hüfte hoch. Zu schwer? Unteres Knie am Boden."},
    {n:"Cardio: Laufband mit Steigung",sets:1,reps:"20–30 min",unit:"min",rest:"–",bw:true,safe:true,cue:"4 km/h, 7–10 % Steigung. Nicht am Geländer festhalten. Meldet sich das Knie, Steigung runter statt aufhören."}
  ]},
  {id:"C",name:"Tag C",focus:"Beine sicher & Volumen",ex:[
-   {n:"Hip Thrust (Langhantel)",sets:3,reps:"10–12",rest:"120 s",safe:true,cue:"Reine Hüftstreckung, kaum Kniebelastung. Oben Po anspannen."},
-   {n:"Fliegende Schrägbank (KH oder Kabel)",sets:3,reps:"10–12",rest:"75 s",cue:"Arme leicht gebeugt, weit öffnen bis die Brust dehnt, oben zusammenführen. Leichter als Drücken – sauber statt schwer."},
-   {n:"Klimmzug unterstützt / Latzug eng",sets:3,reps:"8–12",rest:"90 s",cue:"Voller Bewegungsumfang, oben kurz halten."},
-   {n:"Goblet-Squat zur Box (nicht tief)",sets:3,reps:"10–12",rest:"90 s",safe:true,cue:"Nur bis zur Box (knapp über 90°). Bei Stechen sofort stoppen."},
-   {n:"Seitheben (KH)",sets:3,reps:"12–15",rest:"60 s",cue:"Leicht starten – sauber statt schwer."},
-   {n:"Hammer-Curls",sets:3,reps:"10–12",rest:"60 s",cue:"Bizeps + Unterarm – gut für dünnere Arme."},
-   {n:"Trizeps-Strecken über Kopf (Kabel)",sets:3,reps:"10–12",rest:"60 s",cue:"Rücken zum Kabelzug, Seil hinter dem Kopf, Ellbogen zeigen nach vorn. Trifft den langen Trizepskopf – den das Trizeps-Drücken kaum erreicht."},
+   {n:"Hip Thrust (Langhantel)",pre:"Gesäß im Stehen (Figur 4)",sets:3,reps:"10–12",rest:"120 s",safe:true,cue:"Reine Hüftstreckung, kaum Kniebelastung. Oben Po anspannen."},
+   {n:"Fliegende Schrägbank (KH oder Kabel)",pre:"Brust am Pfosten",sets:3,reps:"10–12",rest:"75 s",cue:"Arme leicht gebeugt, weit öffnen bis die Brust dehnt, oben zusammenführen. Leichter als Drücken – sauber statt schwer."},
+   {n:"Klimmzug unterstützt / Latzug eng",pre:"Lat am Pfosten",sets:3,reps:"8–12",rest:"90 s",cue:"Voller Bewegungsumfang, oben kurz halten."},
+   {n:"Goblet-Squat zur Box (nicht tief)",pre:"Gesäß im Stehen (Figur 4)",sets:3,reps:"10–12",rest:"90 s",safe:true,cue:"Nur bis zur Box (knapp über 90°). Bei Stechen sofort stoppen."},
+   {n:"Seitheben (KH)",pre:"Hintere Schulter (Arm quer vor die Brust)",sets:3,reps:"12–15",rest:"60 s",cue:"Leicht starten – sauber statt schwer."},
+   {n:"Hammer-Curls",pre:"Bizeps an der Wand",sets:3,reps:"10–12",rest:"60 s",cue:"Bizeps + Unterarm – gut für dünnere Arme."},
+   {n:"Trizeps-Strecken über Kopf (Kabel)",pre:"Trizeps über Kopf",sets:3,reps:"10–12",rest:"60 s",cue:"Rücken zum Kabelzug, Seil hinter dem Kopf, Ellbogen zeigen nach vorn. Trifft den langen Trizepskopf – den das Trizeps-Drücken kaum erreicht."},
    {n:"Core: Cable Crunch",sets:3,reps:"12–15",rest:"45 s",cue:"Knien vor dem Kabelzug, Seil am Kopf, Bauch einrollen – nicht aus der Hüfte ziehen. Polster unter die Knie."},
    {n:"Core: Rückenstrecker (Hyperextension)",sets:3,reps:"10–15",rest:"60 s",bw:true,cue:"Nur bis zur geraden Linie hochkommen, nicht ins Hohlkreuz überstrecken. Stärkt den unteren Rücken."},
    {n:"Cardio: Laufband mit Steigung",sets:1,reps:"20–30 min",unit:"min",rest:"–",bw:true,safe:true,cue:"4 km/h, 7–10 % Steigung. Nicht am Geländer festhalten. Meldet sich das Knie, Steigung runter statt aufhören."}
@@ -419,8 +423,7 @@ function renderTrain(){
   html+=`<main class="main">
     <div class="prow"><div class="plabel">${day.name} · ${esc(day.focus)}</div><span class="bar-pct">${comp}/${total} Sätze</span></div>
     <div class="bar"><div class="bar-fill" style="width:${pct}%"></div></div>
-    ${blockHTML("wu",WARMUP,"1 · Aufwärmen","ca. 8 Min")}
-    <div class="blk-h"><span>2 · Kraft, Core &amp; Laufband</span></div>`;
+`;
   day.ex.forEach((e,i)=>{
     const sg=suggest(e), unitL=e.unit==="s"?"Sek.":e.unit==="min"?"Min.":"Wdh.";
     const lastTxt=sg.last?`Letztes Mal (${dshort(sg.last.date)}): `+sg.last.sets.map(s=>(s.kg?fmt(s.kg)+"×":"")+(s.reps??"–")).join(" · "):"";
@@ -429,6 +432,7 @@ function renderTrain(){
         <div class="ex-name">${esc(e.n)}${e.safe?`<span class="safe">${I.shield} knieschonend</span>`:""}</div>
         <div class="scheme"><span class="sr">${e.unit==="min"?esc(e.reps):e.sets+"×"+esc(e.reps)}</span>${e.rest==="–"?"":`<span class="rest">Pause ${e.rest}</span>`}</div>
       </div>
+      ${e.pre?`<div class="pre">${I.clock}<span>Vorher dehnen: <b>${esc(e.pre)}</b> · 30 s pro Seite</span><button class="rt-go" data-hold="30" data-label="${esc(e.pre)} (eine Seite)">30 s</button></div>`:""}
       ${lastTxt?`<p class="last">${esc(lastTxt)}</p>`:""}
       ${sg.up?`<span class="hint">${I.up} Alle Sätze geschafft – heute ${fmt(sg.kg)} kg</span>`:""}
       <div class="setgrid${e.unit==="min"?" one":""}">
@@ -441,7 +445,7 @@ function renderTrain(){
       <p class="cue">${esc(e.cue)}</p>
     </div>`;
   });
-  html+=blockHTML("cd",COOLDOWN,"3 · Dehnen","ca. 12 Min");
+  html+=blockHTML("cd",COOLDOWN,"Nach dem Training · Dehnen","ca. 12 Min");
   html+=`<div class="actions">
       <button class="btn ghost" data-act="discard">${I.reset} Verwerfen</button>
       <button class="btn primary" data-act="finish">${I.save} Training speichern</button>
@@ -449,7 +453,7 @@ function renderTrain(){
     <p class="note" style="margin-top:12px">Tipp: Satz-Nummer antippen = erledigt. Leere Felder werden mit dem grauen Vorschlag (letztes Mal) gefüllt, die Pause startet automatisch.</p>
     <div class="card cardio"><div class="card-ic">${I.foot}</div><div>
       <h3>Reihenfolge im Studio</h3>
-      <p>Aufwärmen (Mobilisieren, 5 Min) → Kraft → Core → Laufband 20–30 Min → Dehnen. Das Laufband verbrennt pro 30 Min grob 200–250 kcal – hilfreich, aber der Hauptbauch-Hebel bleibt die Ernährung.</p>
+      <p>Warmlaufen → Kraft (vor jeder Übung den Muskel 30 s pro Seite dehnen) → Core → Laufband 20–30 Min → Dehnen. Das Laufband verbrennt pro 30 Min grob 200–250 kcal – hilfreich, aber der Hauptbauch-Hebel bleibt die Ernährung. An freien Tagen: Stretching-App.</p>
     </div></div></main>`;
   return html;
 }
